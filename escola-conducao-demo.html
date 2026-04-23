@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Escola de Condução 100% — A melhor escola de condução em Tapada das Mercês. Aulas para adultos e aulas privadas.">
+<title>Escola de Condução 100% — Tapada das Mercês</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAFA;
+  --dark: #0C0C0C;
+  --dark2: #1A1A1A;
+  --dim: #555;
+  --accent: #E63320;
+  --accent2: #CC2A1A;
+  --accent-soft: rgba(230,51,32,0.06);
+  --warm: #FFF8F0;
+  --gold: #D4A843;
+  --border: rgba(0,0,0,0.06);
+  --shadow: 0 4px 24px rgba(0,0,0,0.06);
+  --shadow2: 0 12px 48px rgba(0,0,0,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  padding: 16px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(250,250,250,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 1.1rem;
+}
+
+.nav-brand .icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--accent); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.85rem;
+}
+
+.nav-links { display: flex; gap: 28px; font-size: 0.9rem; font-weight: 500; color: var(--dim); }
+.nav-links a:hover { color: var(--dark); }
+
+.nav-cta {
+  padding: 10px 22px; border-radius: 10px;
+  background: var(--accent); color: white;
+  font-size: 0.88rem; font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(230,51,32,0.3); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 24px 80px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, #fff 0%, var(--warm) 50%, #fff 100%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute; top: -100px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(230,51,32,0.06), transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 100px;
+  background: var(--accent-soft); border: 1px solid rgba(230,51,32,0.12);
+  font-size: 0.82rem; font-weight: 600; color: var(--accent);
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s ease;
+}
+
+.hero-badge .stars { color: var(--gold); }
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1.1; font-weight: 700;
+  letter-spacing: -0.02em;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+
+h1 em { font-style: italic; color: var(--accent); }
+
+.hero-sub {
+  font-size: 1.05rem; color: var(--dim);
+  line-height: 1.65; margin-top: 20px; max-width: 440px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+
+.hero-btns {
+  display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+
+.btn-primary {
+  padding: 15px 30px; border-radius: 12px;
+  background: var(--accent); color: white;
+  font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow2); }
+
+.btn-secondary {
+  padding: 15px 30px; border-radius: 12px;
+  background: none; color: var(--dark);
+  font-size: 0.95rem; font-weight: 500; border: 1px solid var(--border);
+  cursor: pointer; transition: background 0.2s;
+}
+.btn-secondary:hover { background: rgba(0,0,0,0.03); }
+
+/* Hero card */
+.hero-card {
+  position: relative;
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: var(--shadow2);
+  border: 1px solid var(--border);
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+
+.hc-top {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hc-avatar {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), #ff6b4a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+
+.hc-name { font-weight: 700; font-size: 0.95rem; }
+.hc-role { font-size: 0.8rem; color: var(--dim); }
+
+.hc-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hc-stat {
+  text-align: center; padding: 14px 8px;
+  background: var(--warm); border-radius: 14px;
+}
+
+.hc-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--dark);
+}
+
+.hc-stat-label { font-size: 0.72rem; color: var(--dim); margin-top: 2px; font-weight: 500; }
+
+.hc-review {
+  padding: 16px; background: #f8f8f8; border-radius: 14px;
+  font-size: 0.88rem; color: var(--dim); line-height: 1.55;
+  font-style: italic; position: relative;
+}
+
+.hc-review::before {
+  content: '"'; font-family: 'Fraunces', serif;
+  font-size: 3rem; color: var(--accent); opacity: 0.3;
+  position: absolute; top: 4px; left: 12px; line-height: 1;
+}
+
+.hc-review p { padding-left: 28px; }
+.hc-review-name { font-style: normal; font-weight: 600; color: var(--dark); margin-top: 8px; padding-left: 28px; font-size: 0.82rem; }
+
+/* TRUST */
+.trust {
+  display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.trust-item { text-align: center; }
+.trust-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; }
+.trust-label { font-size: 0.82rem; color: var(--dim); margin-top: 4px; }
+
+/* SERVICES */
+section { padding: 80px 24px; }
+
+.sec-label {
+  font-size: 0.82rem; font-weight: 600; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.sec-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700; margin-bottom: 8px;
+}
+
+.sec-title em { font-style: italic; color: var(--accent); }
+.sec-sub { color: var(--dim); font-size: 0.95rem; margin-bottom: 48px; }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px; max-width: 1000px; margin: 0 auto;
+}
+
+.svc {
+  padding: 32px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.svc:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+
+.svc-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 16px;
+}
+
+.svc-icon.car { background: rgba(230,51,32,0.08); }
+.svc-icon.moto { background: rgba(59,130,246,0.08); }
+.svc-icon.priv { background: rgba(212,168,67,0.08); }
+
+.svc h3 { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+.svc p { color: var(--dim); font-size: 0.9rem; line-height: 1.55; }
+
+.svc-price {
+  margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.svc-price span { font-size: 0.82rem; color: var(--dim); }
+.svc-price b { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+
+/* STEPS */
+.steps {
+  max-width: 800px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+
+.step { text-align: center; position: relative; }
+
+.step-num {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1rem;
+  margin: 0 auto 14px;
+}
+
+.step h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+.step p { font-size: 0.82rem; color: var(--dim); line-height: 1.5; }
+
+/* CTA */
+.cta {
+  text-align: center; padding: 80px 24px;
+  background: var(--dark); color: white;
+  border-radius: 28px;
+  max-width: 900px; margin: 0 auto 60px;
+  position: relative; overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute; top: -100px; left: -100px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(230,51,32,0.15), transparent 70%);
+  border-radius: 50%;
+}
+
+.cta h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700; margin-bottom: 12px; position: relative;
+}
+
+.cta p { color: rgba(255,255,255,0.6); margin-bottom: 28px; font-size: 0.95rem; position: relative; }
+
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 36px; border-radius: 12px;
+  background: var(--accent); color: white;
+  font-size: 0.95rem; font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(230,51,32,0.3); }
+
+.cta-info {
+  display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+  margin-top: 28px; font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  position: relative;
+}
+
+/* MAP */
+.map-section { padding: 0 24px 60px; }
+.map-wrap {
+  max-width: 1000px; margin: 0 auto;
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.map-wrap iframe {
+  width: 100%; height: 300px; border: none;
+}
+
+.map-info {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: white;
+}
+
+.map-item {
+  padding: 20px 24px; text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.map-item:last-child { border-right: none; }
+.map-item .label { font-size: 0.75rem; color: var(--dim); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.map-item .val { font-weight: 700; font-size: 0.95rem; }
+.map-item a { color: var(--accent); font-weight: 600; }
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 32px 24px;
+  font-size: 0.82rem; color: var(--dim);
+  border-top: 1px solid var(--border);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .nav-cta { padding: 8px 16px; font-size: 0.82rem; }
+  
+  .hero { padding: 100px 18px 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  
+  h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+  .hero-sub { font-size: 0.95rem; }
+  .hero-card { padding: 24px; }
+  
+  .trust { gap: 24px; padding: 28px 18px; }
+  .trust-num { font-size: 1.6rem; }
+  
+  section { padding: 60px 18px; }
+  
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  
+  .cta { border-radius: 0; margin: 0; padding: 60px 18px; }
+  
+  .map-info { grid-template-columns: 1fr; }
+  .map-item { border-right: none; border-bottom: 1px solid var(--border); }
+  .map-item:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="icon">100</div>
+    <span>Escola de Condução 100%</span>
+  </div>
+  <div class="nav-links">
+    <a href="#servicos">Serviços</a>
+    <a href="#como">Como funciona</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="tel:219218880" class="nav-cta">📞 Ligar Agora</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="stars">⭐ 4.8</span>
+        <span>99 avaliações no Google</span>
+      </div>
+      <h1>A sua carta de <em>condução</em> começa aqui.</h1>
+      <p class="hero-sub">Há mais de 20 anos a formar condutores em Tapada das Mercês. Aulas para adultos, acompanhamento personalizado e taxa de aprovação excecional.</p>
+      <div class="hero-btns">
+        <a href="tel:219218880" class="btn-primary">📞 Ligar: 21 921 8880</a>
+        <a href="#servicos" class="btn-secondary">Ver Serviços</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-top">
+        <div class="hc-avatar">🚗</div>
+        <div>
+          <div class="hc-name">Escola de Condução 100%</div>
+          <div class="hc-role">Tapada das Mercês · Desde 2003</div>
+        </div>
+      </div>
+      <div class="hc-stats">
+        <div class="hc-stat">
+          <div class="hc-stat-num">4.8</div>
+          <div class="hc-stat-label">Avaliação Google</div>
+        </div>
+        <div class="hc-stat">
+          <div class="hc-stat-num">99</div>
+          <div class="hc-stat-label">Avaliações</div>
+        </div>
+        <div class="hc-stat">
+          <div class="hc-stat-num">20+</div>
+          <div class="hc-stat-label">Anos</div>
+        </div>
+      </div>
+      <div class="hc-review">
+        <p>Excelente escola de condução. Instrutores muito profissionais e pacientes. Recomendo a todos!</p>
+        <div class="hc-review-name">— Avaliação do Google ⭐⭐⭐⭐⭐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-item"><div class="trust-num">20+</div><div class="trust-label">Anos de experiência</div></div>
+  <div class="trust-item"><div class="trust-num">99</div><div class="trust-label">Avaliações 5 estrelas</div></div>
+  <div class="trust-item"><div class="trust-num">4.8</div><div class="trust-label">Rating no Google</div></div>
+  <div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">Dedicação</div></div>
+</div>
+
+<section id="servicos">
+  <div class="sec-label">Serviços</div>
+  <h2 class="sec-title">O que <em>oferecemos</em></h2>
+  <p class="sec-sub">Tudo o que precisa para conseguir a sua carta de condução.</p>
+  
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-icon car">🚗</div>
+      <h3>Categoria B — Automóvel</h3>
+      <p>Aulas teóricas e práticas para carta de ligeiros. Instrutores experientes e veículos modernos.</p>
+      <div class="svc-price">
+        <span>A partir de</span>
+        <b>Consultar</b>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon moto">🏍️</div>
+      <h3>Categoria A — Motociclo</h3>
+      <p>Formação completa para condução de motos. Segurança e confiança em duas rodas.</p>
+      <div class="svc-price">
+        <span>A partir de</span>
+        <b>Consultar</b>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon priv">⭐</div>
+      <h3>Aulas Privadas</h3>
+      <p>Acompanhamento individual e personalizado. Horários flexíveis ao seu ritmo.</p>
+      <div class="svc-price">
+        <span>A partir de</span>
+        <b>Consultar</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como" style="background:var(--warm); border-radius:28px; max-width:1000px; margin:0 auto 40px;">
+  <div class="sec-label" style="text-align:center;">Como funciona</div>
+  <h2 class="sec-title" style="text-align:center;">4 passos para a sua <em>carta</em></h2>
+  <p class="sec-sub" style="text-align:center;">Simples, rápido e sem complicações.</p>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Contacte-nos</h4>
+      <p>Ligue ou visite a escola para uma consulta gratuita.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Inscrição</h4>
+      <p>Trazemos os documentos necessários e tratamos de tudo.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Aulas</h4>
+      <p>Teoria e prática com instrutores pacientes e experientes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Carta!</h4>
+      <p>Exame marcado quando estiver 100% preparado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding-bottom:20px;">
+  <div class="cta">
+    <h2>Pronto para começar?</h2>
+    <p>Ligue-nos ou visite a escola. A sua carta de condução está mais perto do que pensa.</p>
+    <a href="tel:219218880" class="cta-btn">📞 Ligar: 21 921 8880</a>
+    <div class="cta-info">
+      <span>📍 R. Prof. Agostinho da Silva 20</span>
+      <span>🕐 Seg-Sex: 9h-20h</span>
+    </div>
+  </div>
+</section>
+
+<div class="map-section">
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3110.5!2d-9.27!3d38.77!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDQ2JzEyLjAiTiA5wrAxNicxMi4wIlc!5e0!3m2!1spt!2spt!4v1" loading="lazy"></iframe>
+    <div class="map-info">
+      <div class="map-item">
+        <div class="label">Morada</div>
+        <div class="val">R. Prof. Agostinho da Silva 20, 2725-530</div>
+      </div>
+      <div class="map-item">
+        <div class="label">Telefone</div>
+        <div class="val"><a href="tel:219218880">21 921 8880</a></div>
+      </div>
+      <div class="map-item">
+        <div class="label">Horário</div>
+        <div class="val">Seg-Sex: 9h — 20h</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Escola de Condução 100%, Lda. Todos os direitos reservados. · Tapada das Mercês, Sintra
+</footer>
+
+</body>
+</html>
